@@ -180,13 +180,7 @@ Many organisations still run HR on spreadsheets, email and paper. This causes:
 - Blockchain-based document verification
 - Wellness and engagement tracking
 
-## Team
 
-- Ponnana Varahala Naidu
-- Aravind Sagar
-- Gaddam Avinash Reddy
-- Rohith Yadav
-- Goutham Kothpally
 
 **Project guide:** Mr. Vinod Kumar · **HOD:** Dr. Arpita Gupta
 Department of Computer Science and Engineering, K L Deemed to be University, Hyderabad.
