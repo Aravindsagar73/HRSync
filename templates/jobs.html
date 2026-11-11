@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Recruitment{% endblock %}
+{% block content %}
+<h1>Recruitment</h1>
+<div class="{{ 'grid2' if is_admin }}">
+  {% if is_admin %}
+  <form method="post" class="card">
+    <h2>Post a job</h2>
+    <label>Job title <input name="title" required></label>
+    <label>Department
+      <select name="department">{% for d in departments %}<option>{{ d }}</option>{% endfor %}</select>
+    </label>
+    <label>Location <input name="location" required></label>
+    <label>Openings <input name="openings" type="number" min="1" value="1" required></label>
+    <label>Description <textarea name="description" rows="4"></textarea></label>
+    <button class="btn primary">Post job</button>
+  </form>
+  {% endif %}
+
+  <section>
+    {% for j in rows %}
+    <div class="card job {{ 'closed' if j.status == 'Closed' }}">
+      <div class="page-head">
+        <h3>{{ j.title }}</h3>
+        <span class="pill {{ j.status|lower }}">{{ j.status }}</span>
+      </div>
+      <p class="muted small">{{ j.department }} · {{ j.location }} · {{ j.openings }} opening(s) · posted {{ j.posted_on }}</p>
+      <p>{{ j.description }}</p>
+      {% if is_admin %}
+      <form method="post" action="{{ url_for('job_toggle', job_id=j.id) }}">
+        <button class="btn small">{{ 'Close posting' if j.status == 'Open' else 'Reopen' }}</button>
+      </form>
+      {% endif %}
+    </div>
+    {% else %}<p class="muted">No job postings yet.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

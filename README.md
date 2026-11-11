@@ -4,9 +4,63 @@ Final-year B.Tech project (Computer Science and Engineering), K L Deemed to be U
 
 HRSync is the design of a Human Resource Management System (HRMS) for small and medium-sized businesses. It brings employee records, attendance, leave, payroll, recruitment, onboarding and performance tracking into one web platform, with analytics to support HR decisions.
 
-> **About this repository:** it holds the project report and documentation. The source code isn't included.
->
 > 📄 **Full report:** [docs/HRSync_Project_Report.pdf](docs/HRSync_Project_Report.pdf)
+>
+> 💻 **Working app:** a runnable version built with **Python (Flask) + SQLite**. See [Run it locally](#run-it-locally).
+
+---
+
+## Run it locally
+
+You need **Python 3.10 or newer** and **VS Code** with the **Python** extension (by Microsoft).
+
+1. Open the `HRSync` folder in VS Code (**File → Open Folder…**).
+2. Open a terminal (**Terminal → New Terminal**) and run:
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+3. Press **F5** (or open **Run and Debug** and choose **Run HRSync**). You can also run `python app.py` in the terminal.
+4. Open **http://127.0.0.1:5000** in your browser.
+
+On first run, the app creates `instance/hrsync.db` and fills it with demo data. To start again with fresh data, delete the `instance` folder.
+
+### Demo logins
+
+| Role | Username | Password |
+|---|---|---|
+| HR admin | `admin` | `admin123` |
+| Employee | `emp001` … `emp006` | `emp123` |
+
+These are demo passwords for running the app on your own computer. Don't use them on a real deployment.
+
+### What works in the app
+
+| Feature | HR admin | Employee |
+|---|---|---|
+| Dashboard | Headcount, attendance rate, pending leaves, open jobs, payroll total, department chart | Own attendance summary, leaves, latest payslip |
+| Employees | Add, edit, delete, search, filter by department, export to CSV, with input validation | View own profile |
+| Attendance | Mark the daily register for everyone | View own month by month |
+| Leave | Approve or reject; approved leave is marked on attendance automatically | Apply and track status |
+| Payroll | Generate monthly payroll (HRA, allowance, PF, tax, loss of pay from absences) | View and print own payslips |
+| Recruitment | Post, close and reopen jobs | View open positions |
+| Audit trail | Log of every change (who, what, when) | — |
+| Security | Hashed passwords, admin-only and employee-only pages | |
+
+### Project structure
+
+```
+HRSync/
+├── app.py               # Flask app: routes, database, payroll logic
+├── requirements.txt
+├── templates/           # HTML pages (Jinja2)
+├── static/style.css     # Styling
+├── docs/                # Project report (PDF)
+└── .vscode/             # VS Code run configuration (F5)
+```
 
 ---
 
@@ -59,7 +113,11 @@ Many organisations still run HR on spreadsheets, email and paper. This causes:
 └───────────────────────────────────────────────┘
 ```
 
-### Tech stack (as described in the report)
+### Tech stack
+
+**This implementation:** Python 3, Flask, SQLite, Jinja2 templates, HTML/CSS.
+
+**Full architecture proposed in the report:**
 
 - **Frontend:** HTML5, CSS3/Sass, JavaScript, React, TypeScript
 - **Backend:** Node.js/Express, Python (Flask) for analytics services

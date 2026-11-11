@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Payroll{% endblock %}
+{% block content %}
+<h1>Payroll</h1>
+<div class="filters">
+  <form method="get"><label class="inline">Month <input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label></form>
+  <form method="post" onsubmit="return confirm('Generate payroll for {{ month }}? Existing figures for this month will be recalculated.');">
+    <input type="hidden" name="month" value="{{ month }}">
+    <button class="btn primary">{{ 'Recalculate' if rows else 'Generate' }} payroll for {{ month }}</button>
+  </form>
+</div>
+<p class="muted small">Salary = Basic + HRA (40%) + Allowance (10%) − PF (12% of basic) − Tax − Loss of pay (basic ÷ 30 per absent day, half for a half day).</p>
+<div class="card table-card">
+<table>
+  <tr><th>Employee</th><th>Basic</th><th>HRA</th><th>Allowance</th><th>PF</th><th>Tax</th><th>LOP</th><th>Net pay</th><th></th></tr>
+  {% for p in rows %}
+  <tr>
+    <td>{{ p.name }}<div class="muted small">{{ p.emp_code }} · {{ p.department }}</div></td>
+    <td>{{ p.basic|inr }}</td><td>{{ p.hra|inr }}</td><td>{{ p.allowance|inr }}</td>
+    <td>{{ p.pf|inr }}</td><td>{{ p.tax|inr }}</td>
+    <td>{{ p.lop|inr }}{% if p.lop_days %}<div class="muted small">{{ p.lop_days }} day(s)</div>{% endif %}</td>
+    <td><strong>{{ p.net|inr }}</strong></td>
+    <td><a href="{{ url_for('payslip', pid=p.id) }}">Payslip</a></td>
+  </tr>
+  {% else %}<tr><td colspan="9" class="muted">Payroll for {{ month }} hasn't been generated yet.</td></tr>{% endfor %}
+  {% if rows %}<tr class="total"><td colspan="7">Total</td><td>{{ total|inr }}</td><td></td></tr>{% endif %}
+</table>
+</div>
+{% endblock %}

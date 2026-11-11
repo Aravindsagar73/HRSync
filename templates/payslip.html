@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Payslip {{ p.month }}{% endblock %}
+{% block content %}
+<div class="page-head no-print">
+  <h1>Payslip</h1>
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+<div class="card payslip">
+  <div class="payslip-head">
+    <div class="brand">HR<span>Sync</span></div>
+    <div><strong>Payslip for {{ p.month }}</strong><div class="muted small">Generated {{ p.generated_on }}</div></div>
+  </div>
+  <dl class="details">
+    <dt>Employee</dt><dd>{{ p.name }} ({{ p.emp_code }})</dd>
+    <dt>Department</dt><dd>{{ p.department }}</dd>
+    <dt>Designation</dt><dd>{{ p.designation }}</dd>
+    <dt>Loss-of-pay days</dt><dd>{{ p.lop_days }}</dd>
+  </dl>
+  <div class="grid2">
+    <table>
+      <tr><th colspan="2">Earnings</th></tr>
+      <tr><td>Basic</td><td class="num">{{ p.basic|inr }}</td></tr>
+      <tr><td>House rent allowance</td><td class="num">{{ p.hra|inr }}</td></tr>
+      <tr><td>Special allowance</td><td class="num">{{ p.allowance|inr }}</td></tr>
+      <tr class="total"><td>Gross</td><td class="num">{{ (p.basic + p.hra + p.allowance)|inr }}</td></tr>
+    </table>
+    <table>
+      <tr><th colspan="2">Deductions</th></tr>
+      <tr><td>Provident fund</td><td class="num">{{ p.pf|inr }}</td></tr>
+      <tr><td>Income tax</td><td class="num">{{ p.tax|inr }}</td></tr>
+      <tr><td>Loss of pay</td><td class="num">{{ p.lop|inr }}</td></tr>
+      <tr class="total"><td>Total deductions</td><td class="num">{{ (p.pf + p.tax + p.lop)|inr }}</td></tr>
+    </table>
+  </div>
+  <div class="netpay">Net pay: <strong>{{ p.net|inr }}</strong></div>
+</div>
+{% endblock %}

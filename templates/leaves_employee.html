@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Leave{% endblock %}
+{% block content %}
+<h1>Leave</h1>
+<div class="grid2">
+  <form method="post" class="card">
+    <h2>Apply for leave</h2>
+    <label>Leave type
+      <select name="leave_type" required>
+        {% for t in leave_types %}<option>{{ t }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>From <input type="date" name="from_date" required min="{{ today }}"></label>
+    <label>To <input type="date" name="to_date" required min="{{ today }}"></label>
+    <label>Reason <textarea name="reason" rows="3"></textarea></label>
+    <button class="btn primary">Submit request</button>
+  </form>
+
+  <section class="card">
+    <h2>My requests</h2>
+    <table>
+      <tr><th>Type</th><th>Dates</th><th>Status</th></tr>
+      {% for l in rows %}
+      <tr><td>{{ l.leave_type }}<div class="muted small">{{ l.reason }}</div></td>
+          <td>{{ l.from_date }} → {{ l.to_date }}</td>
+          <td><span class="pill {{ l.status|lower }}">{{ l.status }}</span></td></tr>
+      {% else %}<tr><td colspan="3" class="muted">No requests yet.</td></tr>{% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}

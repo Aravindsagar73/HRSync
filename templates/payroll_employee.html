@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My payslips{% endblock %}
+{% block content %}
+<h1>My payslips</h1>
+<div class="card table-card">
+<table>
+  <tr><th>Month</th><th>Net pay</th><th>Generated</th><th></th></tr>
+  {% for p in rows %}
+  <tr><td>{{ p.month }}</td><td><strong>{{ p.net|inr }}</strong></td><td>{{ p.generated_on }}</td>
+      <td><a href="{{ url_for('payslip', pid=p.id) }}">View</a></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No payslips yet. HR generates them at the end of each month.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local database and secret key (created when the app first runs)
+instance/
+
+# Claude app settings
+.claude/

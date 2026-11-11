@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<h1>Attendance register</h1>
+<form class="filters" method="get">
+  <label class="inline">Date <input type="date" name="date" value="{{ day }}" onchange="this.form.submit()"></label>
+</form>
+<form method="post" class="card table-card">
+  <input type="hidden" name="date" value="{{ day }}">
+  <table>
+    <tr><th>Code</th><th>Name</th><th>Department</th><th>Status</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.emp_code }}</td><td>{{ r.name }}</td><td>{{ r.department }}</td>
+      <td>
+        <select name="status_{{ r.id }}">
+          {% for s in statuses %}<option {{ 'selected' if s == (r.status or 'Present') }}>{{ s }}</option>{% endfor %}
+        </select>
+        {% if not r.status %}<span class="muted small">not marked yet</span>{% endif %}
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="4" class="muted">No active employees.</td></tr>{% endfor %}
+  </table>
+  <div class="form-actions"><button class="btn primary">Save attendance for {{ day }}</button></div>
+</form>
+{% endblock %}

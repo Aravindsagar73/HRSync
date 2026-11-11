@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>HR Dashboard <span class="muted">· {{ month }}</span></h1>
+<div class="stats">
+  <div class="stat"><div class="label">Active employees</div><div class="value">{{ stats.employees }}</div></div>
+  <div class="stat"><div class="label">Attendance rate (this month)</div><div class="value">{{ stats.attendance_rate }}%</div></div>
+  <div class="stat"><div class="label">Pending leave requests</div><div class="value">{{ stats.pending_leaves }}</div></div>
+  <div class="stat"><div class="label">Open positions</div><div class="value">{{ stats.open_jobs }}</div></div>
+  <div class="stat"><div class="label">Payroll (this month)</div><div class="value">{{ stats.payroll|inr }}</div></div>
+</div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Headcount by department</h2>
+    {% for d in by_dept %}
+      <div class="bar-row">
+        <span class="bar-label">{{ d.department }}</span>
+        <span class="bar"><span style="width: {{ (100 * d.n / max_dept)|round }}%"></span></span>
+        <span class="bar-val">{{ d.n }}</span>
+      </div>
+    {% else %}<p class="muted">No employees yet.</p>{% endfor %}
+  </section>
+
+  <section class="card">
+    <h2>Pending leave requests</h2>
+    {% if pending %}
+    <table>
+      <tr><th>Employee</th><th>Type</th><th>Dates</th></tr>
+      {% for l in pending %}
+      <tr><td>{{ l.name }}</td><td>{{ l.leave_type }}</td><td>{{ l.from_date }} → {{ l.to_date }}</td></tr>
+      {% endfor %}
+    </table>
+    <p><a href="{{ url_for('leaves') }}">Review all →</a></p>
+    {% else %}<p class="muted">Nothing to review.</p>{% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Most absences this month</h2>
+    {% if absentees %}
+    <table>
+      <tr><th>Employee</th><th>Department</th><th>Days absent</th></tr>
+      {% for a in absentees %}<tr><td>{{ a.name }}</td><td>{{ a.department }}</td><td>{{ a.days }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="muted">No absences recorded this month.</p>{% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Quick actions</h2>
+    <p><a class="btn" href="{{ url_for('employee_new') }}">+ Add employee</a></p>
+    <p><a class="btn" href="{{ url_for('attendance') }}">Mark today's attendance</a></p>
+    <p><a class="btn" href="{{ url_for('payroll') }}">Run payroll</a></p>
+  </section>
+</div>
+{% endblock %}

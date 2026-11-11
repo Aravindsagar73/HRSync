@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ emp.name }}</h1>
+<p class="muted">{{ emp.designation }} · {{ emp.department }} · {{ emp.emp_code }}</p>
+
+<h2>Attendance this month ({{ month }})</h2>
+<div class="stats">
+  {% for s, n in summary.items() %}
+  <div class="stat"><div class="label">{{ s }}</div><div class="value">{{ n }}</div></div>
+  {% endfor %}
+</div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>My recent leave requests</h2>
+    {% if leaves %}
+    <table>
+      <tr><th>Type</th><th>Dates</th><th>Status</th></tr>
+      {% for l in leaves %}
+      <tr><td>{{ l.leave_type }}</td><td>{{ l.from_date }} → {{ l.to_date }}</td>
+          <td><span class="pill {{ l.status|lower }}">{{ l.status }}</span></td></tr>
+      {% endfor %}
+    </table>
+    {% else %}<p class="muted">No leave requests yet.</p>{% endif %}
+    <p><a class="btn" href="{{ url_for('leaves') }}">Apply for leave</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Latest payslip</h2>
+    {% if payslip %}
+      <p>{{ payslip.month }}: <strong>{{ payslip.net|inr }}</strong> net pay</p>
+      <p><a class="btn" href="{{ url_for('payslip', pid=payslip.id) }}">View payslip</a></p>
+    {% else %}<p class="muted">No payslips generated yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

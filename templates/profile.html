@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<h1>My profile</h1>
+<div class="card">
+  <dl class="details">
+    <dt>Employee code</dt><dd>{{ emp.emp_code }}</dd>
+    <dt>Name</dt><dd>{{ emp.name }}</dd>
+    <dt>Email</dt><dd>{{ emp.email }}</dd>
+    <dt>Phone</dt><dd>{{ emp.phone or '—' }}</dd>
+    <dt>Department</dt><dd>{{ emp.department }}</dd>
+    <dt>Designation</dt><dd>{{ emp.designation }}</dd>
+    <dt>Joining date</dt><dd>{{ emp.joining_date }}</dd>
+    <dt>Basic salary</dt><dd>{{ emp.basic_salary|inr }}</dd>
+    <dt>Status</dt><dd>{{ emp.status }}</dd>
+  </dl>
+  <p class="muted small">To change your details, contact HR.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}My attendance{% endblock %}
+{% block content %}
+<h1>My attendance</h1>
+<form class="filters" method="get">
+  <label class="inline">Month <input type="month" name="month" value="{{ month }}" onchange="this.form.submit()"></label>
+</form>
+<div class="card table-card">
+<table>
+  <tr><th>Date</th><th>Day</th><th>Status</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.date }}</td><td>{{ r.date|weekday }}</td><td><span class="pill {{ r.status|lower|replace(' ', '-') }}">{{ r.status }}</span></td></tr>
+  {% else %}<tr><td colspan="3" class="muted">No attendance recorded for {{ month }}.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

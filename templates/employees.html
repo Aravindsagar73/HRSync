@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Employees</h1>
+  <div>
+    <a class="btn" href="{{ url_for('employees_export') }}">Export CSV</a>
+    <a class="btn primary" href="{{ url_for('employee_new') }}">+ Add employee</a>
+  </div>
+</div>
+
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search name, code, email, designation">
+  <select name="department">
+    <option value="">All departments</option>
+    {% for d in departments %}<option {{ 'selected' if d == dept }}>{{ d }}</option>{% endfor %}
+  </select>
+  <button class="btn">Search</button>
+  {% if q or dept %}<a href="{{ url_for('employees') }}">Clear</a>{% endif %}
+</form>
+
+<div class="card table-card">
+<table>
+  <tr><th>Code</th><th>Name</th><th>Department</th><th>Designation</th><th>Joined</th><th>Basic salary</th><th>Status</th><th></th></tr>
+  {% for e in employees %}
+  <tr>
+    <td>{{ e.emp_code }}</td>
+    <td>{{ e.name }}<div class="muted small">{{ e.email }}</div></td>
+    <td>{{ e.department }}</td>
+    <td>{{ e.designation }}</td>
+    <td>{{ e.joining_date }}</td>
+    <td>{{ e.basic_salary|inr }}</td>
+    <td><span class="pill {{ e.status|lower }}">{{ e.status }}</span></td>
+    <td class="actions">
+      <a href="{{ url_for('employee_edit', emp_id=e.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('employee_delete', emp_id=e.id) }}"
+            onsubmit="return confirm('Delete {{ e.name }}? This also removes their attendance, leave and payroll records.');">
+        <button class="link danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="muted">No employees found.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

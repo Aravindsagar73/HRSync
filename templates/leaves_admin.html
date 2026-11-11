@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Leave requests{% endblock %}
+{% block content %}
+<h1>Leave requests</h1>
+<div class="tabs">
+  {% for s in ['Pending', 'Approved', 'Rejected', 'All'] %}
+  <a href="{{ url_for('leaves', status=s) }}" class="{{ 'active' if s == status }}">{{ s }}</a>
+  {% endfor %}
+</div>
+<div class="card table-card">
+<table>
+  <tr><th>Employee</th><th>Type</th><th>Dates</th><th>Reason</th><th>Applied</th><th>Status</th><th></th></tr>
+  {% for l in rows %}
+  <tr>
+    <td>{{ l.name }}<div class="muted small">{{ l.emp_code }}</div></td>
+    <td>{{ l.leave_type }}</td>
+    <td>{{ l.from_date }} → {{ l.to_date }}</td>
+    <td>{{ l.reason or '—' }}</td>
+    <td>{{ l.applied_on }}</td>
+    <td><span class="pill {{ l.status|lower }}">{{ l.status }}</span></td>
+    <td class="actions">
+      {% if l.status == 'Pending' %}
+      <form method="post" action="{{ url_for('leave_decide', leave_id=l.id, action='approve') }}"><button class="btn small primary">Approve</button></form>
+      <form method="post" action="{{ url_for('leave_decide', leave_id=l.id, action='reject') }}"><button class="btn small">Reject</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="muted">No {{ status|lower if status != 'All' }} leave requests.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

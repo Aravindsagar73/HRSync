@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Audit trail{% endblock %}
+{% block content %}
+<h1>Audit trail</h1>
+<p class="muted">Every change made in HRSync is recorded here: who did it, what and when. The latest 200 entries are shown.</p>
+<div class="card table-card">
+<table>
+  <tr><th>When</th><th>User</th><th>Action</th></tr>
+  {% for r in rows %}<tr><td>{{ r.at }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">No activity yet.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}
